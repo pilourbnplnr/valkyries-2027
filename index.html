@@ -59,6 +59,10 @@ h1 span{color:var(--accent)}
 .head{display:flex;align-items:center;gap:12px;margin:2px 0 10px}
 .head h2{margin:0;font:700 24px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em}
 .head p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
+.air{margin:0 0 12px;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.air .k{display:block;margin-bottom:2px;font:600 11.5px/1.3 var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.air b{font:700 18px/1 var(--display);letter-spacing:.04em;margin-right:4px}
+.air small{display:block;margin-top:2px;color:var(--muted);font-size:12.5px}
 .back{border:1px solid var(--line);background:transparent;border-radius:8px;padding:4px 10px;margin-bottom:10px;color:var(--muted);font-size:13px}
 .game{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:center;padding:10px 12px;margin:0 0 6px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);width:100%;text-align:left}
 button.game:hover{border-color:#3a4870}
@@ -102,7 +106,7 @@ footer{padding:0 16px 20px;color:var(--muted);font-size:12.5px}
       <button type="button" id="zout" aria-label="Zoom out">&minus;</button>
       <button type="button" id="zreset" class="txt" aria-label="Reset map">All</button>
     </div>
-    <div class="key"><span><i style="background:#ad96dc"></i>Valkyries home</span><span>Number on a pin: games vs GSV</span></div>
+    <div class="key"><span><i style="background:#ad96dc"></i>Valkyries</span><span><i style="background:#f57b20"></i>Opponent</span><span>Number: games vs GSV</span></div>
   </section>
   <section class="panelbox">
     <div class="tabs" role="tablist">
@@ -144,21 +148,21 @@ function drive(air){
 
 /* ---------- data ---------- */
 const TEAMS={
-  GSV:{name:'Golden State Valkyries',arena:'Chase Center',city:'San Francisco, CA',lat:37.7680,lng:-122.3877,color:'#ad96dc'},
-  ATL:{name:'Atlanta Dream',arena:'State Farm Arena',city:'Atlanta, GA',lat:33.7573,lng:-84.3963,color:'#e31837'},
-  CHI:{name:'Chicago Sky',arena:'Wintrust Arena',city:'Chicago, IL',lat:41.8536,lng:-87.6214,color:'#418fde'},
-  DAL:{name:'Dallas Wings',arena:'American Airlines Center',city:'Dallas, TX',lat:32.7905,lng:-96.8103,color:'#3c6fb4'},
-  HOU:{name:'Houston Comets',arena:'Toyota Center',city:'Houston, TX',lat:29.7508,lng:-95.3621,color:'#e4572e'},
-  IND:{name:'Indiana Fever',arena:'Gainbridge Fieldhouse',city:'Indianapolis, IN',lat:39.7639,lng:-86.1555,color:'#e03a3e'},
-  LVA:{name:'Las Vegas Aces',arena:'Michelob ULTRA Arena',city:'Las Vegas, NV',lat:36.0908,lng:-115.1783,color:'#b59a5e'},
-  LAS:{name:'Los Angeles Sparks',arena:'Crypto.com Arena',city:'Los Angeles, CA',lat:34.0430,lng:-118.2673,color:'#8b4db0'},
-  MIN:{name:'Minnesota Lynx',arena:'Target Center',city:'Minneapolis, MN',lat:44.9795,lng:-93.2760,color:'#2f86c6'},
-  NYL:{name:'New York Liberty',arena:'Barclays Center',city:'Brooklyn, NY',lat:40.6826,lng:-73.9754,color:'#6ecfb2'},
-  PHX:{name:'Phoenix Mercury',arena:'Mortgage Matchup Center',city:'Phoenix, AZ',lat:33.4457,lng:-112.0712,color:'#e07a2a'},
-  POR:{name:'Portland Fire',arena:'Moda Center',city:'Portland, OR',lat:45.5316,lng:-122.6668,color:'#d9304a'},
-  SEA:{name:'Seattle Storm',arena:'Climate Pledge Arena',city:'Seattle, WA',lat:47.6221,lng:-122.3540,color:'#3e8a55'},
-  TOR:{name:'Toronto Tempo',arena:'Coca-Cola Coliseum',city:'Toronto, ON',lat:43.6331,lng:-79.4150,color:'#b04664'},
-  WAS:{name:'Washington Mystics',arena:'CareFirst Arena',city:'Washington, DC',lat:38.8473,lng:-76.9936,color:'#d12a3f'}
+  GSV:{name:'Golden State Valkyries',arena:'Chase Center',city:'San Francisco, CA',lat:37.7680,lng:-122.3877,color:'#ad96dc',air:['SFO','San Francisco International','Also near: Oakland (OAK)']},
+  ATL:{name:'Atlanta Dream',arena:'State Farm Arena',city:'Atlanta, GA',lat:33.7573,lng:-84.3963,color:'#f57b20',air:['ATL','Hartsfield-Jackson Atlanta International','']},
+  CHI:{name:'Chicago Sky',arena:'Wintrust Arena',city:'Chicago, IL',lat:41.8536,lng:-87.6214,color:'#f57b20',air:['MDW','Chicago Midway International','Main hub: O\'Hare (ORD)']},
+  DAL:{name:'Dallas Wings',arena:'American Airlines Center',city:'Dallas, TX',lat:32.7905,lng:-96.8103,color:'#f57b20',air:['DAL','Dallas Love Field','Main hub: Dallas/Fort Worth (DFW)']},
+  HOU:{name:'Houston Comets',arena:'Toyota Center',city:'Houston, TX',lat:29.7508,lng:-95.3621,color:'#f57b20',air:['HOU','William P. Hobby','Main hub: George Bush Intercontinental (IAH)']},
+  IND:{name:'Indiana Fever',arena:'Gainbridge Fieldhouse',city:'Indianapolis, IN',lat:39.7639,lng:-86.1555,color:'#f57b20',air:['IND','Indianapolis International','']},
+  LVA:{name:'Las Vegas Aces',arena:'Michelob ULTRA Arena',city:'Las Vegas, NV',lat:36.0908,lng:-115.1783,color:'#f57b20',air:['LAS','Harry Reid International','']},
+  LAS:{name:'Los Angeles Sparks',arena:'Crypto.com Arena',city:'Los Angeles, CA',lat:34.0430,lng:-118.2673,color:'#f57b20',air:['LAX','Los Angeles International','Also near: Burbank (BUR)']},
+  MIN:{name:'Minnesota Lynx',arena:'Target Center',city:'Minneapolis, MN',lat:44.9795,lng:-93.2760,color:'#f57b20',air:['MSP','Minneapolis-St. Paul International','']},
+  NYL:{name:'New York Liberty',arena:'Barclays Center',city:'Brooklyn, NY',lat:40.6826,lng:-73.9754,color:'#f57b20',air:['LGA','LaGuardia','Also near: JFK and Newark (EWR)']},
+  PHX:{name:'Phoenix Mercury',arena:'Mortgage Matchup Center',city:'Phoenix, AZ',lat:33.4457,lng:-112.0712,color:'#f57b20',air:['PHX','Phoenix Sky Harbor International','']},
+  POR:{name:'Portland Fire',arena:'Moda Center',city:'Portland, OR',lat:45.5316,lng:-122.6668,color:'#f57b20',air:['PDX','Portland International','']},
+  SEA:{name:'Seattle Storm',arena:'Climate Pledge Arena',city:'Seattle, WA',lat:47.6221,lng:-122.3540,color:'#f57b20',air:['SEA','Seattle-Tacoma International','']},
+  TOR:{name:'Toronto Tempo',arena:'Coca-Cola Coliseum',city:'Toronto, ON',lat:43.6331,lng:-79.4150,color:'#f57b20',air:['YTZ','Billy Bishop Toronto City','Main hub: Pearson (YYZ)']},
+  WAS:{name:'Washington Mystics',arena:'CareFirst Arena',city:'Washington, DC',lat:38.8473,lng:-76.9936,color:'#f57b20',air:['DCA','Ronald Reagan Washington National','Also near: Dulles (IAD) and BWI']}
 };
 for(const id in TEAMS){const t=TEAMS[id];t.id=id;t.xy=fwd(t.lng,t.lat);}
 
@@ -306,6 +310,10 @@ function gameCard(g,mode){
   }
   return `<button type="button" class="game" data-act="team" data-v="${g.team}">${dateHtml}<div>${mid}</div>${right}</button>`;
 }
+function airHtml(t){
+  const [code,name,note]=t.air;
+  return `<div class="air"><span class="k">Closest airport</span><div><b>${esc(code)}</b> ${esc(name)}</div>${note?`<small>${esc(note)}</small>`:''}</div>`;
+}
 function renderTeams(){
   if(!state.sel){
     const ids=Object.keys(TEAMS).filter(i=>i!=='GSV').sort((a,b)=>TEAMS[a].name.localeCompare(TEAMS[b].name));
@@ -317,11 +325,11 @@ function renderTeams(){
   let sub, extra='';
   if(id==='GSV'){
     sub=`${esc(t.arena)}, ${esc(t.city)}`;
-    extra=`<div class="stats"><span class="pill"><b>${list.length}</b> home games</span><span class="pill">May 8 to Sept 8</span></div>`;
+    extra=`<div class="stats"><span class="pill"><b>${list.length}</b> home games</span><span class="pill">May 8 to Sept 8</span></div>`+airHtml(t);
   }else{
-    const c=counts(id), air=miles(TEAMS.GSV.lat,TEAMS.GSV.lng,t.lat,t.lng), dr=drive(air);
+    const c=counts(id), air=miles(TEAMS.GSV.lat,TEAMS.GSV.lng,t.lat,t.lng);
     sub=`${esc(t.arena)}, ${esc(t.city)}`;
-    extra=`<div class="stats"><span class="pill"><b>${c.h}</b> home</span><span class="pill"><b>${c.a}</b> away</span><span class="pill"><b>${Math.round(air).toLocaleString()}</b> mi from Chase Center</span><span class="pill">drive ~${dr.str}</span></div>`;
+    extra=`<div class="stats"><span class="pill"><b>${c.h}</b> home</span><span class="pill"><b>${c.a}</b> away</span><span class="pill"><b>${Math.round(air).toLocaleString()}</b> mi from Chase Center</span></div>`+airHtml(t);
   }
   return `<button type="button" class="back" data-act="back">&larr; All teams</button>
     <div class="head">${badge(id)}<div><h2>${esc(t.name)}</h2><p>${sub}</p></div></div>${extra}`+
